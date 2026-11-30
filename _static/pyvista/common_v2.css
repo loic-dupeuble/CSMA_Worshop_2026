@@ -1,0 +1,5 @@
+html,body{margin:0;height:100%;font-family:sans-serif;overflow:hidden;background:#fff}
+#view{position:absolute;inset:0}
+#panel{position:absolute;top:8px;left:8px;z-index:1;background:rgba(255,255,255,.85);padding:6px 10px;border:1px solid #ccc;font-size:13px}
+#panel label{display:grid;grid-template-columns:150px 180px 70px;align-items:center;gap:6px}
+#info{white-space:pre;font-family:monospace;margin-top:6px}

@@ -205,6 +205,10 @@
 <li class="toctree-l2"><a class="reference internal" href="simply_supported.html">Simply supported beam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="simply_supported_notebook.html">Notebook on the simply supported example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interactive_modal.html">Analyse modale interactive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyvista_sphere.html">Interactive PyVista sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyvista_sphere_v2.html">Interactive PyVista sphere (v2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyvista_beam_modes.html">Interactive beam mode shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyvista_beam_modes_v2.html">Interactive beam mode shapes (v2)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="test_thebe.html">Test de Thebe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="test_pyvista_trame.html">Test of pyvista trame</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Test pyvista and beamsolve</a></li>
@@ -266,23 +270,6 @@
 <span class="n">pv</span><span class="o">.</span><span class="n">set_jupyter_backend</span><span class="p">(</span><span class="s2">"trame"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"PyVista :"</span><span class="p">,</span> <span class="n">pv</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">ModuleNotFoundError</span><span class="g g-Whitespace">                       </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">6</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span> 
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"VTK_DEFAULT_OPENGL_WINDOW"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"vtkOSOpenGLRenderWindow"</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> 
-<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="ne">----&gt; </span><span class="mi">6</span> <span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
-<span class="g g-Whitespace">      </span><span class="mi">7</span> <span class="kn">import</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">widgets</span>
-<span class="g g-Whitespace">      </span><span class="mi">8</span> 
-<span class="g g-Whitespace">      </span><span class="mi">9</span> <span class="n">pv</span><span class="o">.</span><span class="n">global_theme</span><span class="o">.</span><span class="n">trame</span><span class="o">.</span><span class="n">server_proxy_enabled</span> <span class="o">=</span> <span class="kc">True</span>
-
-<span class="ne">ModuleNotFoundError</span>: No module named 'pyvista'
 </pre></div>
 </div>
 </div>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Interactive beam mode shapes v2</title>
+<link rel="stylesheet" href="common_v2.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="view"></div>
+<div id="panel">
+<label>Length (m) <input id="L" type="range" min="0.2" max="1" step="0.01" value="0.5"><span id="Lv"></span></label>
+<label>Young modulus (GPa) <input id="E" type="range" min="50" max="400" step="1" value="210"><span id="Ev"></span></label>
+<label>Density (kg/m3) <input id="rho" type="range" min="1000" max="10000" step="10" value="7800"><span id="rhov"></span></label>
+<div id="info"></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+// Analytical Euler-Bernoulli clamped-free beam (same section as the FEM example: 20 mm x 20 mm)
+const W=0.02, H=0.02, NX=40, AMP=0.08, BL=[1.8751040687, 4.6940911330, 7.8547574382];
+const VIS=4; // display thickness exaggeration only
+const A=W*H, I=W*H**3/12;
+const el=document.getElementById("view");
+const renderer=new THREE.WebGLRenderer({antialias:true}); el.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xffffff);
+const camera=new THREE.PerspectiveCamera(45,1,0.01,100);
+const controls=new OrbitControls(camera,renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const light=new THREE.DirectionalLight(0xffffff,0.8); light.position.set(1,2,3); scene.add(light);
+const GAP=0.35; // vertical spacing between the three beams (m)
+const beams=BL.map((_,i)=>{
+  const g=new THREE.BoxGeometry(1,H*VIS,W*VIS,NX,3,3);
+  g.userData.base=g.attributes.position.array.slice();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xadd8e6}));
+  m.add(new THREE.LineSegments(new THREE.WireframeGeometry(g),new THREE.LineBasicMaterial({color:0x6f8fa8})));
+  m.position.y=-i*GAP; scene.add(m); return m;});
+const ids=["L","E","rho"], sliders=Object.fromEntries(ids.map(k=>[k,document.getElementById(k)]));
+let first=true;
+function shape(i,L,s){ // normalised mode shape at s = x/L
+  const b=BL[i], bx=b*s, sig=(Math.cosh(b)+Math.cos(b))/(Math.sinh(b)+Math.sin(b));
+  const f=(t)=>Math.cosh(t)-Math.cos(t)-sig*(Math.sinh(t)-Math.sin(t));
+  return f(bx)/Math.abs(f(b));}
+function update(){
+  const L=+sliders.L.value, E=+sliders.E.value*1e9, rho=+sliders.rho.value;
+  document.getElementById("Lv").textContent=L.toFixed(2);
+  document.getElementById("Ev").textContent=sliders.E.value;
+  document.getElementById("rhov").textContent=sliders.rho.value;
+  const lines=[];
+  beams.forEach((m,i)=>{
+    const f=BL[i]**2/(2*Math.PI*L*L)*Math.sqrt(E*I/(rho*A));
+    lines.push(`Mode ${i+1}: ${f.toFixed(2)} Hz`);
+    const pos=m.geometry.attributes.position, base=m.geometry.userData.base;
+    for(let k=0;k<pos.count;k++){
+      const s=base[3*k]+0.5; // 0..1 along the beam
+      pos.setXYZ(k,s*L,base[3*k+1]+AMP*L*shape(i,L,s),base[3*k+2]);}
+    pos.needsUpdate=true; m.geometry.computeVertexNormals();
+    m.children[0].geometry.dispose(); m.children[0].geometry=new THREE.WireframeGeometry(m.geometry);
+    m.position.set(0,-i*GAP*L/0.5,0);
+  });
+  document.getElementById("info").textContent=lines.join("\n");
+  if(first){first=false;}
+  controls.target.set(L/2,-GAP*L/0.5,0);
+  if(!update.cam){camera.position.set(0.5,-0.7,3.2);update.cam=true;}
+  controls.update();}
+ids.forEach(k=>sliders[k].addEventListener("input",update)); update();
+function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener("resize",resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script></body></html>
