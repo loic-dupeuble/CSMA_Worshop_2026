@@ -31,6 +31,10 @@ thebe_config = {
     "repository_branch": "main",
 }
 
+# html_js_files = [
+#     "https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js",
+# ]
+
 # Template configuration
 templates_path   = ['_templates']
 exclude_patterns = []

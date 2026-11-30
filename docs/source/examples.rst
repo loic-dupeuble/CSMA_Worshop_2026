@@ -4,8 +4,10 @@ Application examples
 Below are practical examples of using ``beamsolve``.
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
    examples/clamped_free
    examples/simply_supported
    examples/simply_supported_notebook
+   examples/interactive_modal
+   examples/test_thebe
