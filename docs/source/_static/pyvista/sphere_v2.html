@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Interactive sphere v2</title>
+<link rel="stylesheet" href="common_v2.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="view"></div>
+<div id="panel"><label>Radius <input id="r" type="range" min="0.2" max="2" step="0.01" value="1"><span id="rv">1.00</span></label></div>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const el = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({antialias:true});
+el.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100); camera.position.set(3.5,2.5,5);
+const controls = new OrbitControls(camera, renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const light = new THREE.DirectionalLight(0xffffff,0.8); light.position.set(3,5,4); scene.add(light);
+const geo = new THREE.SphereGeometry(1,40,40);
+const sphere = new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xadd8e6}));
+const edges = new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x333333}));
+sphere.add(edges); scene.add(sphere); scene.add(new THREE.AxesHelper(2.2));
+const slider = document.getElementById("r");
+function setRadius(){const r=+slider.value; sphere.scale.setScalar(r); document.getElementById("rv").textContent=r.toFixed(2);}
+slider.addEventListener("input", setRadius); setRadius();
+function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener("resize",resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script></body></html>

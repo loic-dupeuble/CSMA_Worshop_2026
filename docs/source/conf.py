@@ -1,6 +1,7 @@
 # Configuration file for the Sphinx documentation builder.
 import os
 import sys
+from pathlib import Path
 
 import myst_nb
 sys.path.insert(0, os.path.abspath('../../'))
@@ -53,6 +54,12 @@ autodoc_member_order = "bysource"
 
 # Configuration des notebooks
 nb_execution_mode = "force"
+# The original Trame notebooks need a live Jupyter server; their standalone
+# replacements are generated below for the static documentation.
+nb_execution_excludepatterns = [
+    "examples/test_pyvista_trame.ipynb",
+    "examples/test_beamsolve_pyvista.ipynb",
+]
 
 # Intersphinx configuration
 intersphinx_mapping = {
@@ -71,6 +78,19 @@ myst_enable_extensions = [
 # Options for HTML output
 html_theme        = "furo" # sphinx_rtd_theme
 html_static_path  = ['_static']
+
+
+def generate_pyvista_scenes(app, exception):
+    if exception is not None or app.builder.format != "html":
+        return
+    sys.path.insert(0, os.path.join(app.srcdir, "examples"))
+    from pyvista_scenes import export_scenes
+
+    export_scenes(Path(app.outdir) / "_static" / "pyvista")
+
+
+def setup(app):
+    app.connect("build-finished", generate_pyvista_scenes)
 # html_theme_options = {
 #     'navigation_depth': 6,
 # }
