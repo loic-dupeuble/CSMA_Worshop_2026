@@ -1,0 +1,91 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "092f0966",
+   "metadata": {},
+   "source": [
+    "# Test of pyvista trame"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "17175472",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pyvista as pv\n",
+    "import trame\n",
+    "\n",
+    "print(\"PyVista :\", pv.__version__)\n",
+    "print(\"Trame :\", trame.__version__)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9d5a274a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pyvista as pv\n",
+    "\n",
+    "# Utiliser Jupyter Server Proxy pour Binder\n",
+    "pv.global_theme.trame.server_proxy_enabled = True\n",
+    "\n",
+    "# Activer le backend Trame\n",
+    "pv.set_jupyter_backend(\"trame\")\n",
+    "\n",
+    "print(\"Backend :\", pv.global_theme.jupyter_backend)\n",
+    "print(\"Proxy activé :\", pv.global_theme.trame.server_proxy_enabled)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cb755d09",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pyvista as pv\n",
+    "\n",
+    "# Création d'une sphère\n",
+    "mesh = pv.Sphere(\n",
+    "    radius=1.0,\n",
+    "    theta_resolution=40,\n",
+    "    phi_resolution=40\n",
+    ")\n",
+    "\n",
+    "# Création du visualiseur\n",
+    "plotter = pv.Plotter(notebook=True)\n",
+    "\n",
+    "plotter.add_mesh(\n",
+    "    mesh,\n",
+    "    color=\"lightblue\",\n",
+    "    show_edges=True,\n",
+    "    smooth_shading=True\n",
+    ")\n",
+    "\n",
+    "plotter.add_axes()\n",
+    "plotter.add_title(\"Test PyVista + Trame sur Binder\")\n",
+    "\n",
+    "# Affichage interactif\n",
+    "plotter.show(jupyter_backend=\"trame\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "venv_beamsolve (3.12.3)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "version": "3.12.3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
