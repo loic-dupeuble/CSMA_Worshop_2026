@@ -2,3 +2,4 @@ libopengl0
 libgl1
 libegl1
 libxrender1
+libosmesa6
