@@ -145,3 +145,6 @@ def test_examples_toctree_lists_v2_pages():
     for name in ("pyvista_sphere_v2", "pyvista_beam_modes_v2"):
         assert f"examples/{name}" in index
         assert (DOCS / "examples" / f"{name}.rst").exists()
+
+def test_echec_volontaire():
+    assert 1 == 2
